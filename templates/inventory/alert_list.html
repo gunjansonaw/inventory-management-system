@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}Alerts - Inventory Management System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-bell"></i> Alerts</h1>
+    <div class="btn-group">
+        <a href="{% url 'alert_list' %}?status=active" 
+           class="btn btn-{% if status == 'active' %}primary{% else %}outline-primary{% endif %}">
+            Active
+        </a>
+        <a href="{% url 'alert_list' %}?status=resolved" 
+           class="btn btn-{% if status == 'resolved' %}primary{% else %}outline-primary{% endif %}">
+            Resolved
+        </a>
+        <a href="{% url 'alert_list' %}" 
+           class="btn btn-{% if not status or status == 'all' %}primary{% else %}outline-primary{% endif %}">
+            All
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if page_obj %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Alert Type</th>
+                            <th>Message</th>
+                            <th>Created</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for alert in page_obj %}
+                        <tr class="{% if not alert.is_resolved %}table-warning{% endif %}">
+                            <td>
+                                <a href="{% url 'product_detail' alert.product.pk %}">
+                                    {{ alert.product.name }}
+                                </a>
+                            </td>
+                            <td>
+                                <span class="badge bg-{% if alert.alert_type == 'OUT_OF_STOCK' %}danger{% else %}warning{% endif %}">
+                                    {{ alert.get_alert_type_display }}
+                                </span>
+                            </td>
+                            <td>{{ alert.message }}</td>
+                            <td>{{ alert.created_at|date:"M d, Y H:i" }}</td>
+                            <td>
+                                {% if alert.is_resolved %}
+                                    <span class="badge bg-success">
+                                        <i class="bi bi-check-circle"></i> Resolved
+                                    </span>
+                                    <br>
+                                    <small class="text-muted">
+                                        by {{ alert.resolved_by.username }} 
+                                        on {{ alert.resolved_at|date:"M d, Y" }}
+                                    </small>
+                                {% else %}
+                                    <span class="badge bg-danger">
+                                        <i class="bi bi-exclamation-circle"></i> Active
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if not alert.is_resolved %}
+                                    <a href="{% url 'alert_resolve' alert.pk %}" 
+                                       class="btn btn-sm btn-success">
+                                        <i class="bi bi-check-circle"></i> Resolve
+                                    </a>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            {% if page_obj.has_other_pages %}
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}&status={{ status }}">Previous</a>
+                    </li>
+                    {% endif %}
+
+                    <li class="page-item active">
+                        <span class="page-link">
+                            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                        </span>
+                    </li>
+
+                    {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}&status={{ status }}">Next</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+        {% else %}
+            <p class="text-muted text-center py-4">No alerts found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Record Stock Movement - Inventory Management System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-arrow-left-right"></i> Record Stock Movement</h1>
+    <a href="{% url 'stock_movement_list' %}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Cancel
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-save"></i> Record Movement
+                        </button>
+                        <a href="{% url 'stock_movement_list' %}" class="btn btn-secondary">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Movement Types</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Stock In:</strong> Adding inventory (purchase, return)</p>
+                <p><strong>Stock Out:</strong> Removing inventory (sale, damage)</p>
+                <p><strong>Adjustment:</strong> Correcting inventory count</p>
+                <hr>
+                <p class="small text-muted">
+                    <i class="bi bi-lightbulb"></i> Stock movements automatically update product quantities
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

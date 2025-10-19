@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ action }} Supplier - Inventory Management System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-truck"></i> {{ action }} Supplier</h1>
+    <a href="{% if supplier %}{% url 'supplier_detail' supplier.pk %}{% else %}{% url 'supplier_list' %}{% endif %}" 
+       class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Cancel
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save"></i> {{ action }} Supplier
+                        </button>
+                        <a href="{% if supplier %}{% url 'supplier_detail' supplier.pk %}{% else %}{% url 'supplier_list' %}{% endif %}" 
+                           class="btn btn-secondary">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Tips for adding suppliers:</strong></p>
+                <ul class="small">
+                    <li>Ensure email and phone are unique</li>
+                    <li>Provide complete contact information</li>
+                    <li>Mark inactive suppliers appropriately</li>
+                    <li>Keep supplier information up to date</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

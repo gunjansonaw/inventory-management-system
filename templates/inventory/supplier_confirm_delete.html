@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Supplier - Inventory Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Confirm Deletion</h5>
+            </div>
+            <div class="card-body">
+                <p>Are you sure you want to delete the following supplier?</p>
+                
+                <div class="alert alert-warning">
+                    <strong>Name:</strong> {{ supplier.name }}<br>
+                    <strong>Email:</strong> {{ supplier.email }}<br>
+                    <strong>Products:</strong> {{ supplier.get_product_count }}
+                </div>
+                
+                <p class="text-danger">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <strong>Warning:</strong> This action cannot be undone. Products linked to this 
+                    supplier will have their supplier field set to null.
+                </p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-between">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Yes, Delete Supplier
+                        </button>
+                        <a href="{% url 'supplier_detail' supplier.pk %}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Resolve Alert - Inventory Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-success">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-check-circle"></i> Resolve Alert</h5>
+            </div>
+            <div class="card-body">
+                <p>Are you sure you want to resolve this alert?</p>
+                
+                <div class="alert alert-info">
+                    <strong>Product:</strong> {{ alert.product.name }}<br>
+                    <strong>Alert Type:</strong> {{ alert.get_alert_type_display }}<br>
+                    <strong>Message:</strong> {{ alert.message }}<br>
+                    <strong>Created:</strong> {{ alert.created_at|date:"F d, Y H:i" }}
+                </div>
+                
+                <p class="text-muted">
+                    <i class="bi bi-info-circle"></i>
+                    The alert will be marked as resolved and will no longer appear in active alerts.
+                </p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-between">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Yes, Resolve Alert
+                        </button>
+                        <a href="{% url 'alert_list' %}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

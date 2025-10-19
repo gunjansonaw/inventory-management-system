@@ -1,0 +1,9 @@
+Django==4.2.7
+psycopg2-binary==2.9.9
+python-dotenv==1.0.0
+pillow==10.1.0
+django-crispy-forms==2.1
+# crispy-bootstrap5 pinned to a valid available release
+crispy-bootstrap5==0.7
+django-filter==23.3
+coverage==7.3.2
